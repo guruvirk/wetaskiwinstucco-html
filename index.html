@@ -61,6 +61,7 @@
     .icon-label { display: flex; align-items: flex-start; gap: .55rem; }
     .icon {
       flex: 0 0 1.25rem;
+      width: 1.25rem;
       height: 1.25rem;
       margin-block-start: .15em;
       background: url("images/contact-icons.png") var(--icon-position) center / 400% 100% no-repeat;
@@ -121,7 +122,10 @@
     .badge-quality { --badge-position: 50%; }
     .badge-local { --badge-position: 100%; }
     .contact-copy { max-width: 35ch; color: var(--muted); }
-    address { display: grid; justify-items: start; gap: .65rem; margin-top: 1.15rem; font-style: normal; overflow-wrap: anywhere; }
+    address { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; margin-top: 1.15rem; font-style: normal; }
+    .contact-detail { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: start; gap: .55rem; }
+    .contact-phone { white-space: nowrap; }
+    .contact-email { overflow-wrap: anywhere; }
     .quote-form h3 { margin-bottom: 1.15rem; }
     .fields { display: grid; gap: .85rem 1rem; }
     .field { display: grid; gap: .25rem; }
@@ -192,6 +196,10 @@
       .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .about-grid { grid-template-columns: 3fr 2fr; gap: 4rem; }
       .contact-grid { grid-template-columns: 2fr 3fr; gap: 4rem; }
+    }
+
+    @media (width < 48rem), (hover: none) and (pointer: coarse) {
+      .hero .actions { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 37.99rem) {
@@ -363,15 +371,17 @@
           <h2 id="contact-title">Contact us</h2>
           <p class="contact-copy">Planning an exterior project in Wetaskiwin? Request a quote or call us to talk through your stucco options.</p>
           <address>
-            <div class="icon-label">
+            <div class="contact-detail">
               <span class="icon icon-location" aria-hidden="true"></span>
               <span>Unit 1280, 3725 56 St<br>Wetaskiwin, Alberta</span>
             </div>
-            <a class="icon-label" href="tel:+18258886977">
-              <span class="icon icon-phone" aria-hidden="true"></span>825-888-6977
+            <a class="contact-detail" href="tel:+18258886977">
+              <span class="icon icon-phone" aria-hidden="true"></span>
+              <span class="contact-phone">825-888-6977</span>
             </a>
-            <a class="icon-label" href="mailto:2723128albertaltd@gmail.com">
-              <span class="icon icon-email" aria-hidden="true"></span>2723128albertaltd@gmail.com
+            <a class="contact-detail" href="mailto:2723128albertaltd@gmail.com">
+              <span class="icon icon-email" aria-hidden="true"></span>
+              <span class="contact-email">2723128albertaltd@<wbr>gmail.com</span>
             </a>
           </address>
         </div>
