@@ -131,7 +131,8 @@
     [hidden] { display: none; }
     .quote-form .button { margin-top: 1rem; background: var(--green); color: var(--white); }
     .quote-form .button:focus-visible { outline-color: var(--green); }
-    .quote-form .button:hover { background: #384e3e; }
+    .quote-form .button:enabled:hover { background: #384e3e; }
+    .quote-form .button:disabled { cursor: not-allowed; opacity: .65; }
     .site-footer { background: var(--green); color: var(--white); font-size: .95rem; }
     .footer-inner { padding-block: 2rem; }
     .footer-inner p + p { margin-top: .2rem; }
@@ -377,8 +378,7 @@
 
         <form class="quote-form" action="https://api.web3forms.com/submit" method="post" id="quote" aria-labelledby="quote-title">
           <h3 class="icon-label" id="quote-title"><span class="icon icon-quote" aria-hidden="true"></span>Request a quote</h3>
-          <!-- Replace this placeholder with the Web3Forms access key for 2723128albertaltd@gmail.com. -->
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="access_key">
           <input type="hidden" name="subject" value="New quote request for Wetaskiwin Stucco Ltd">
           <input type="hidden" name="from_name" value="Wetaskiwin Stucco Ltd website">
           <input type="hidden" name="redirect" value="https://web3forms.com/success">
@@ -416,7 +416,8 @@
             </div>
           </div>
 
-          <button class="button" type="submit">Send quote request</button>
+          <button class="button" type="submit" disabled>Send quote request</button>
+          <noscript><p>Please call or email us to request a quote.</p></noscript>
         </form>
       </div>
     </section>
@@ -431,5 +432,16 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+  <script>
+    const quoteForm = document.getElementById('quote');
+    const encryptedKey = atob('P4v2RU2MDyILAX8nwRDjyQoVVkLCeIj5DQ4mw/F88tdSn6HM');
+    const keyMask = atob('XbuXJHjuN0cmZR5G9D3XqzIleyP0Hu7UOmxEp8ZIkeBjp8T8');
+    const accessKey = Array.from(encryptedKey, (character, index) =>
+      String.fromCharCode(character.charCodeAt(0) ^ keyMask.charCodeAt(index))
+    ).join('');
+
+    quoteForm.elements.namedItem('access_key').value = accessKey;
+    quoteForm.querySelector('button[type="submit"]').disabled = false;
+  </script>
 </body>
 </html>
